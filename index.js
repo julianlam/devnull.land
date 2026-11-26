@@ -50,9 +50,10 @@ app.set('views', path.join(viewsDir, 'build'));
 
 app.use(processRender);
 
-// Expose to templates (e.g. the header nav) whether the about page is live
+// Expose to templates (e.g. the header nav) whether the about page is live and the GitHub profile URL
 app.use((req, res, next) => {
 	res.locals.showAbout = aboutEnabled();
+	res.locals.githubUrl = `https://github.com/${process.env.GITHUB_USERNAME || 'julianlam'}`;
 	next();
 });
 
