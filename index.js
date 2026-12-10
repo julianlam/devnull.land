@@ -12,6 +12,7 @@ import { Readable } from 'stream';
 import { _gists, check, loadFromDisk, refresh } from './lib/cache.js';
 import { getComments } from './lib/comments.js';
 import { enabled as aboutEnabled, getAbout } from './lib/about.js';
+import { processImports } from './lib/templates.js';
 import { processRender } from './lib/middleware.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -34,12 +35,14 @@ const asyncHandler = fn => (req, res, next) => {
 	fn(req, res, next).catch(next);
 };
 
-// Precompile templates
+// Precompile templates. `<!-- IMPORT partial.tpl -->` markers are resolved
+// (partial contents inlined) before precompilation; see lib/templates.js.
 const viewsDir = path.join(__dirname, 'templates');
 try {
 	await Promise.all(['header', 'footer', 'index', 'post', 'about', '404'].map(async (tpl) => {
-		const template = await fsPromises.readFile(path.join(viewsDir, `${tpl}.tpl`));
-		const precompiled = await benchpress.precompile(template.toString(), { filename: `${tpl}.tpl` });
+		const template = await fsPromises.readFile(path.join(viewsDir, `${tpl}.tpl`), 'utf8');
+		const resolved = await processImports(viewsDir, `${tpl}.tpl`, template);
+		const precompiled = await benchpress.precompile(resolved, { filename: `${tpl}.tpl` });
 		await fsPromises.writeFile(path.join(viewsDir, 'build', `${tpl}.jst`), precompiled);
 	}));
 } catch (err) {
