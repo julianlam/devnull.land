@@ -14,6 +14,8 @@ It listens on port 3000. You'll probably want nginx in front to proxy requests t
 
 `node index.js` starts the app. You'll probably want a nice `systemd` config to automate running this (and restarting if it falls over.)
 
+Environment variables can be provided via a `.env` file in the project root (loaded with [dotenv](https://github.com/motdotla/dotenv)), or via your process manager/systemd. Real environment variables take precedence over `.env` values, so you can keep secrets out of the file in production. Copy `.env.example` to `.env` and fill in the values.
+
 There are four environment variables you can set:
 
 * `BASE_URL` &ndash; is the URL of the site, it is used in the sitemap *(default: `devnull.land`)*

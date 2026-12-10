@@ -1,3 +1,6 @@
+// Load environment variables from .env before any module reads process.env
+import 'dotenv/config';
+
 import express from 'express';
 import benchpress from 'benchpressjs';
 import path, { dirname } from 'path';
