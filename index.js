@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url';
 import { SitemapStream, streamToPromise } from 'sitemap';
 import { Readable } from 'stream';
 
-import { _gists, check, get } from './lib/gists.js';
+import { _gists, check, loadFromDisk, refresh } from './lib/cache.js';
 import { enabled as aboutEnabled, getAbout } from './lib/about.js';
 import { processRender } from './lib/middleware.js';
 
@@ -57,10 +57,13 @@ app.use((req, res, next) => {
 	next();
 });
 
-// Start with an empty cache if the initial fetch fails; `check` refreshes on the first request
-await get().catch((err) => {
-	console.error(`Initial gist fetch failed, starting with empty cache: ${err.message}`);
-});
+loadFromDisk();
+if (_gists.size === 0) {
+	// Start with an empty cache if the initial fetch fails; `check` refreshes on the first request
+	await refresh().catch((err) => {
+		console.error(`Initial gist fetch failed, starting with empty cache: ${err.message}`);
+	});
+}
 
 app.get('/', check, asyncHandler(async (req, res) => {
 	const gists = [];
