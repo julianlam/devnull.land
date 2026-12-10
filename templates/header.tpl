@@ -308,13 +308,13 @@
 
 		/* ---------- Comments ---------- */
 
-		.comments {
+		.post-comments {
 			margin-top: 2.5rem;
 			padding-top: 1.5rem;
 			border-top: 4px solid var(--line);
 		}
 
-		.comments h2 {
+		.post-comments h2 {
 			margin: 0 0 1.25rem;
 			font-size: 1.25rem;
 			line-height: 1.3;
@@ -325,7 +325,7 @@
 			border-bottom: 1px solid var(--line);
 		}
 
-		.comment:last-child { border-bottom: none; }
+		.comment:last-of-type { border-bottom: none; }
 
 		.comment-header {
 			display: flex;

@@ -11,7 +11,7 @@
 		</header>
 		{{./html}}
 	</article>
-	<section class="comments" id="comments">
+	<section class="post-comments" id="comments">
 		{{{ if ./commentList.length }}}
 		<h2>Comments ({./commentList.length})</h2>
 		{{{ else }}}
