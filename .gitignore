@@ -3,3 +3,4 @@ templates/build
 assets/
 .tools/
 .env
+yarn.lock
