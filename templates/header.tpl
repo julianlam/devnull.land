@@ -435,54 +435,160 @@
 			<rect x="856" y="120" width="8" height="48" fill="#1e6b1e"/>
 
 			<!-- block row, one third in: brick brick ? -->
-			<rect x="248" y="72" width="48" height="48" fill="#5c2c00"/>
-			<rect x="252" y="76" width="40" height="16" fill="#c84c0c"/>
-			<rect x="272" y="76" width="4" height="16" fill="#5c2c00"/>
-			<rect x="252" y="96" width="40" height="20" fill="#c84c0c"/>
-			<rect x="260" y="96" width="4" height="20" fill="#5c2c00"/>
-			<rect x="284" y="96" width="4" height="20" fill="#5c2c00"/>
-			<rect x="296" y="72" width="48" height="48" fill="#5c2c00"/>
-			<rect x="300" y="76" width="40" height="16" fill="#c84c0c"/>
-			<rect x="320" y="76" width="4" height="16" fill="#5c2c00"/>
-			<rect x="300" y="96" width="40" height="20" fill="#c84c0c"/>
-			<rect x="308" y="96" width="4" height="20" fill="#5c2c00"/>
-			<rect x="332" y="96" width="4" height="20" fill="#5c2c00"/>
-			<rect x="344" y="72" width="48" height="48" fill="#5c3a00"/>
-			<rect x="348" y="76" width="40" height="40" fill="#fa9f15"/>
-			<rect x="352" y="80" width="8" height="8" fill="#ffffff"/>
-			<rect x="376" y="80" width="8" height="8" fill="#ffffff"/>
-			<rect x="352" y="104" width="8" height="8" fill="#ffffff"/>
-			<rect x="376" y="104" width="8" height="8" fill="#ffffff"/>
-			<rect x="364" y="88" width="8" height="2" fill="#ffffff"/>
-			<rect x="362" y="90" width="2" height="4" fill="#ffffff"/>
-			<rect x="372" y="90" width="2" height="2" fill="#ffffff"/>
-			<rect x="368" y="94" width="2" height="4" fill="#ffffff"/>
-			<rect x="368" y="100" width="2" height="4" fill="#ffffff"/>
+			<!-- 40px tiles; brick: orange face, black mortar, tan highlight on top; rows alternate mortar phase -->
+			<g fill="#de5310">
+				<rect x="260" y="72" width="40" height="40"/>
+				<rect x="300" y="72" width="40" height="40"/>
+			</g>
+			<g fill="#fbd3ab">
+				<rect x="260" y="74" width="40" height="2"/>
+				<rect x="300" y="74" width="40" height="2"/>
+			</g>
+			<g fill="#000000">
+				<!-- top and bottom edges (2px minimum pixel) -->
+				<rect x="260" y="72" width="40" height="2"/>
+				<rect x="300" y="72" width="40" height="2"/>
+				<rect x="260" y="110" width="40" height="2"/>
+				<rect x="300" y="110" width="40" height="2"/>
+				<!-- horizontal mortar (2px) -->
+				<rect x="260" y="82" width="40" height="2"/>
+				<rect x="300" y="82" width="40" height="2"/>
+				<rect x="260" y="92" width="40" height="2"/>
+				<rect x="300" y="92" width="40" height="2"/>
+				<rect x="260" y="101" width="40" height="2"/>
+				<rect x="300" y="101" width="40" height="2"/>
+				<!-- row 1 & 3: half-tile bricks, mortar at centre and seam -->
+				<rect x="260" y="76" width="2" height="6"/>
+				<rect x="279" y="76" width="2" height="6"/>
+				<rect x="298" y="76" width="2" height="6"/>
+				<rect x="319" y="76" width="2" height="6"/>
+				<rect x="338" y="76" width="2" height="6"/>
+				<rect x="260" y="94" width="2" height="7"/>
+				<rect x="279" y="94" width="2" height="7"/>
+				<rect x="298" y="94" width="2" height="7"/>
+				<rect x="319" y="94" width="2" height="7"/>
+				<rect x="338" y="94" width="2" height="7"/>
+				<!-- row 2 & 4: bricks offset half a brick, mortar at quarters -->
+				<rect x="260" y="84" width="2" height="8"/>
+				<rect x="269" y="84" width="2" height="8"/>
+				<rect x="289" y="84" width="2" height="8"/>
+				<rect x="309" y="84" width="2" height="8"/>
+				<rect x="329" y="84" width="2" height="8"/>
+				<rect x="260" y="103" width="2" height="7"/>
+				<rect x="269" y="103" width="2" height="7"/>
+				<rect x="289" y="103" width="2" height="7"/>
+				<rect x="309" y="103" width="2" height="7"/>
+				<rect x="329" y="103" width="2" height="7"/>
+			</g>
+			<!-- ? block: uniform 3px border ring (dark-orange top/left, black right/bottom), light-orange face, rivets, glyph -->
+			<rect x="340" y="72" width="40" height="40" fill="#000000"/>
+			<rect x="340" y="72" width="40" height="2" fill="#de5310"/>
+			<rect x="340" y="72" width="2" height="40" fill="#de5310"/>
+			<rect x="342" y="74" width="36" height="36" fill="#fea642"/>
+			<rect x="340" y="72" width="2" height="2" fill="#000000"/>
+			<rect x="344" y="76" width="3" height="3" fill="#000000"/>
+			<rect x="373" y="76" width="3" height="3" fill="#000000"/>
+			<rect x="344" y="105" width="3" height="3" fill="#000000"/>
+			<rect x="373" y="105" width="3" height="3" fill="#000000"/>
+			<g fill="#de5310">
+				<rect x="352" y="74" width="12" height="4"/>
+				<rect x="348" y="78" width="4" height="4"/>
+				<rect x="364" y="78" width="4" height="4"/>
+				<rect x="348" y="82" width="4" height="4"/>
+				<rect x="364" y="82" width="4" height="4"/>
+				<rect x="360" y="86" width="4" height="4"/>
+				<rect x="356" y="90" width="4" height="4"/>
+				<rect x="356" y="94" width="4" height="4"/>
+				<rect x="356" y="102" width="4" height="4"/>
+			</g>
+			<g fill="#000000">
+				<rect x="354" y="76" width="12" height="4"/>
+				<rect x="350" y="80" width="4" height="4"/>
+				<rect x="366" y="80" width="4" height="4"/>
+				<rect x="350" y="84" width="4" height="4"/>
+				<rect x="366" y="84" width="4" height="4"/>
+				<rect x="362" y="88" width="4" height="4"/>
+				<rect x="358" y="92" width="4" height="4"/>
+				<rect x="358" y="96" width="4" height="4"/>
+				<rect x="358" y="104" width="4" height="4"/>
+			</g>
 
 			<!-- block row, two thirds in: brick ? brick -->
-			<rect x="568" y="72" width="48" height="48" fill="#5c2c00"/>
-			<rect x="572" y="76" width="40" height="16" fill="#c84c0c"/>
-			<rect x="592" y="76" width="4" height="16" fill="#5c2c00"/>
-			<rect x="572" y="96" width="40" height="20" fill="#c84c0c"/>
-			<rect x="580" y="96" width="4" height="20" fill="#5c2c00"/>
-			<rect x="604" y="96" width="4" height="20" fill="#5c2c00"/>
-			<rect x="616" y="72" width="48" height="48" fill="#5c3a00"/>
-			<rect x="620" y="76" width="40" height="40" fill="#fa9f15"/>
-			<rect x="624" y="80" width="8" height="8" fill="#ffffff"/>
-			<rect x="648" y="80" width="8" height="8" fill="#ffffff"/>
-			<rect x="624" y="104" width="8" height="8" fill="#ffffff"/>
-			<rect x="648" y="104" width="8" height="8" fill="#ffffff"/>
-			<rect x="636" y="88" width="8" height="2" fill="#ffffff"/>
-			<rect x="634" y="90" width="2" height="4" fill="#ffffff"/>
-			<rect x="644" y="90" width="2" height="2" fill="#ffffff"/>
-			<rect x="640" y="94" width="2" height="4" fill="#ffffff"/>
-			<rect x="640" y="100" width="2" height="4" fill="#ffffff"/>
-			<rect x="664" y="72" width="48" height="48" fill="#5c2c00"/>
-			<rect x="668" y="76" width="40" height="16" fill="#c84c0c"/>
-			<rect x="688" y="76" width="4" height="16" fill="#5c2c00"/>
-			<rect x="668" y="96" width="40" height="20" fill="#c84c0c"/>
-			<rect x="676" y="96" width="4" height="20" fill="#5c2c00"/>
-			<rect x="700" y="96" width="4" height="20" fill="#5c2c00"/>
+			<g fill="#de5310">
+				<rect x="580" y="72" width="40" height="40"/>
+				<rect x="660" y="72" width="40" height="40"/>
+			</g>
+			<g fill="#fbd3ab">
+				<rect x="580" y="74" width="40" height="2"/>
+				<rect x="660" y="74" width="40" height="2"/>
+			</g>
+			<g fill="#000000">
+				<rect x="580" y="72" width="40" height="2"/>
+				<rect x="660" y="72" width="40" height="2"/>
+				<rect x="580" y="110" width="40" height="2"/>
+				<rect x="660" y="110" width="40" height="2"/>
+				<rect x="580" y="82" width="40" height="2"/>
+				<rect x="660" y="82" width="40" height="2"/>
+				<rect x="580" y="92" width="40" height="2"/>
+				<rect x="660" y="92" width="40" height="2"/>
+				<rect x="580" y="101" width="40" height="2"/>
+				<rect x="660" y="101" width="40" height="2"/>
+				<!-- row 1 & 3: half-tile bricks, mortar at centre and seam / run end -->
+				<rect x="580" y="76" width="2" height="6"/>
+				<rect x="599" y="76" width="2" height="6"/>
+				<rect x="618" y="76" width="2" height="6"/>
+				<rect x="679" y="76" width="2" height="6"/>
+				<rect x="698" y="76" width="2" height="6"/>
+				<rect x="580" y="94" width="2" height="7"/>
+				<rect x="599" y="94" width="2" height="7"/>
+				<rect x="618" y="94" width="2" height="7"/>
+				<rect x="679" y="94" width="2" height="7"/>
+				<rect x="698" y="94" width="2" height="7"/>
+				<!-- row 2 & 4: bricks offset half a brick, mortar at quarters -->
+				<rect x="580" y="84" width="2" height="8"/>
+				<rect x="589" y="84" width="2" height="8"/>
+				<rect x="609" y="84" width="2" height="8"/>
+				<rect x="669" y="84" width="2" height="8"/>
+				<rect x="689" y="84" width="2" height="8"/>
+				<rect x="698" y="84" width="2" height="8"/>
+				<rect x="580" y="103" width="2" height="7"/>
+				<rect x="589" y="103" width="2" height="7"/>
+				<rect x="609" y="103" width="2" height="7"/>
+				<rect x="669" y="103" width="2" height="7"/>
+				<rect x="689" y="103" width="2" height="7"/>
+				<rect x="698" y="103" width="2" height="7"/>
+			</g>
+			<rect x="620" y="72" width="40" height="40" fill="#000000"/>
+			<rect x="620" y="72" width="40" height="2" fill="#de5310"/>
+			<rect x="620" y="72" width="2" height="40" fill="#de5310"/>
+			<rect x="622" y="74" width="36" height="36" fill="#fea642"/>
+			<rect x="620" y="72" width="2" height="2" fill="#000000"/>
+			<rect x="624" y="76" width="3" height="3" fill="#000000"/>
+			<rect x="653" y="76" width="3" height="3" fill="#000000"/>
+			<rect x="624" y="105" width="3" height="3" fill="#000000"/>
+			<rect x="653" y="105" width="3" height="3" fill="#000000"/>
+			<g fill="#de5310">
+				<rect x="632" y="74" width="12" height="4"/>
+				<rect x="628" y="78" width="4" height="4"/>
+				<rect x="644" y="78" width="4" height="4"/>
+				<rect x="628" y="82" width="4" height="4"/>
+				<rect x="644" y="82" width="4" height="4"/>
+				<rect x="640" y="86" width="4" height="4"/>
+				<rect x="636" y="90" width="4" height="4"/>
+				<rect x="636" y="94" width="4" height="4"/>
+				<rect x="636" y="102" width="4" height="4"/>
+			</g>
+			<g fill="#000000">
+				<rect x="634" y="76" width="12" height="4"/>
+				<rect x="630" y="80" width="4" height="4"/>
+				<rect x="646" y="80" width="4" height="4"/>
+				<rect x="630" y="84" width="4" height="4"/>
+				<rect x="646" y="84" width="4" height="4"/>
+				<rect x="642" y="88" width="4" height="4"/>
+				<rect x="638" y="92" width="4" height="4"/>
+				<rect x="638" y="96" width="4" height="4"/>
+				<rect x="638" y="104" width="4" height="4"/>
+			</g>
 <!-- ground -->
 			<rect x="0" y="168" width="960" height="16" fill="#e39d25"/>
 			<rect x="0" y="184" width="960" height="16" fill="#c84c0c"/>
