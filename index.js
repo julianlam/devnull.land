@@ -53,10 +53,45 @@ app.set('views', path.join(viewsDir, 'build'));
 
 app.use(processRender);
 
-// Expose to templates (e.g. the header nav) whether the about page is live and the GitHub profile URL
+const resumePath = path.join(__dirname, 'assets', 'resume.pdf');
+
+// Header navigation: which items appear depends on runtime state (about gist configured,
+// resume present), so positions are computed here rather than hardcoded in the template.
+// Items are centred within the 960-wide banner viewBox and spaced ~25px apart (edge to edge).
+// Label widths are approximated at 11px per character (Press Start 2P at 10px + 1px letter-spacing).
+// Blog/About are marked active when the current path matches their href; active items are
+// drawn in the same gold as the banner's coins (#fbd000).
+const NAV_CENTER_X = 480;
+const NAV_GAP = 25;
+const NAV_CHAR_WIDTH = 11;
+const NAV_FILL = '#ffffff';
+const NAV_ACTIVE_FILL = '#fbd000';
+
+const buildNavItems = (showAbout, hasResume, currentPath) => {
+	const items = [{ label: 'Blog', href: '/', target: '_self', rel: '', active: currentPath === '/' }];
+	if (showAbout) {
+		items.push({ label: 'About', href: '/about', target: '_self', rel: '', active: currentPath === '/about' });
+	}
+	items.push({ label: 'GitHub', href: `https://github.com/${process.env.GITHUB_USERNAME || 'julianlam'}`, target: '_blank', rel: 'noopener' });
+	if (hasResume) {
+		items.push({ label: 'Hire me!', href: '/assets/resume.pdf', target: '_self', rel: '' });
+	}
+
+	const widths = items.map(item => item.label.length * NAV_CHAR_WIDTH);
+	const totalWidth = widths.reduce((sum, width) => sum + width, 0) + (NAV_GAP * (items.length - 1));
+	let cursor = NAV_CENTER_X - (totalWidth / 2);
+	items.forEach((item, index) => {
+		item.x = Math.round(cursor + (widths[index] / 2));
+		item.fill = item.active ? NAV_ACTIVE_FILL : NAV_FILL;
+		cursor += widths[index] + NAV_GAP;
+	});
+
+	return items;
+};
+
+// Expose the header nav (with computed x positions) to templates
 app.use((req, res, next) => {
-	res.locals.showAbout = aboutEnabled();
-	res.locals.githubUrl = `https://github.com/${process.env.GITHUB_USERNAME || 'julianlam'}`;
+	res.locals.navItems = buildNavItems(aboutEnabled(), fs.existsSync(resumePath), req.path);
 	next();
 });
 
@@ -130,6 +165,15 @@ app.get('/about', asyncHandler(async (req, res, next) => {
 
 	const aboutHtml = await getAbout();
 	res.render('about', { title: 'About', aboutHtml });
+}));
+
+// Serve the resume from assets/, if present (linked from the "Hire me!" nav item).
+// Content-Disposition forces a download, so the link needs no `download` attribute.
+app.get('/assets/resume.pdf', asyncHandler(async (req, res, next) => {
+	if (!fs.existsSync(resumePath)) {
+		return next();
+	}
+	res.sendFile(resumePath, { headers: { 'Content-Disposition': 'attachment; filename="resume.pdf"' } });
 }));
 
 app.get('/:title', check, asyncHandler(async (req, res, next) => {

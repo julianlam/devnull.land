@@ -495,21 +495,13 @@
 				<text class="tagline" x="480" y="60" text-anchor="middle" fill="#ffffff">bits &amp; bobs from the tech world</text>
 			</a>
 
-			<!-- nav, inside the blank space in the bottom third of the banner -->
-			<a href="/" class="nav">
-				<text class="nav-link" x="384" y="158" text-anchor="middle" fill="#000000" opacity="0.35">Blog</text>
-				<text class="nav-link" x="384" y="156" text-anchor="middle" fill="#ffffff">Blog</text>
-			</a>
-			{{{ if showAbout }}}
-			<a href="/about" class="nav">
-				<text class="nav-link" x="469" y="158" text-anchor="middle" fill="#000000" opacity="0.35">About</text>
-				<text class="nav-link" x="469" y="156" text-anchor="middle" fill="#ffffff">About</text>
+			<!-- nav, inside the blank space in the bottom third of the banner; x positions are computed server-side -->
+			{{{ each navItems }}}
+			<a href="{./href}" class="nav" target="{./target}" rel="{./rel}">
+				<text class="nav-link" x="{./x}" y="158" text-anchor="middle" fill="#000000" opacity="0.35">{./label}</text>
+				<text class="nav-link" x="{./x}" y="156" text-anchor="middle" fill="{./fill}">{./label}</text>
 			</a>
 			{{{ end }}}
-			<a href="{githubUrl}" class="nav" target="_blank" rel="noopener">
-				<text class="nav-link" x="565" y="158" text-anchor="middle" fill="#000000" opacity="0.35">GitHub</text>
-				<text class="nav-link" x="565" y="156" text-anchor="middle" fill="#ffffff">GitHub</text>
-			</a>
 		</svg>
 	</header>
 </body>
