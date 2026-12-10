@@ -10,6 +10,7 @@ import { SitemapStream, streamToPromise } from 'sitemap';
 import { Readable } from 'stream';
 
 import { _gists, check, loadFromDisk, refresh } from './lib/cache.js';
+import { getComments } from './lib/comments.js';
 import { enabled as aboutEnabled, getAbout } from './lib/about.js';
 import { processRender } from './lib/middleware.js';
 
@@ -179,6 +180,9 @@ app.get('/assets/resume.pdf', asyncHandler(async (req, res, next) => {
 app.get('/:title', check, asyncHandler(async (req, res, next) => {
 	if (_gists.has(`${req.params.title}.md`)) {
 		const gist = _gists.get(`${req.params.title}.md`);
+		// Comments are cached per gist id; a null result (fetch failed, no cache)
+		// renders the post without comments rather than failing the page
+		gist.commentList = gist.comments ? await getComments(gist) : [];
 		return res.render('post', gist);
 	}
 

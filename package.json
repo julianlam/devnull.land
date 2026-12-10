@@ -9,6 +9,7 @@
     "express": "^5.0.0",
     "markdown-it": "^15.0.0",
     "node-fetch": "^3.0.0",
+    "sanitize-html": "^2.18.2",
     "sitemap": "^10.0.0"
   },
   "devDependencies": {
