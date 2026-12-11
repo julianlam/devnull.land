@@ -516,6 +516,10 @@
 
 		@media (max-width: 480px) {
 			.post-header h1 { font-size: 1.625rem; }
+
+			/* the nowrap date column can't fit beside the title on narrow screens
+			   and pushes the page wider than the viewport, so let it wrap */
+			.post-list .meta { white-space: normal; }
 		}
 
 		@media (prefers-reduced-motion: no-preference) {
