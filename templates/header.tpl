@@ -68,8 +68,8 @@
 		@media (max-width: 767px) {
 			.banner { height: 300px; }
 
-			/* the sliced banner crops the SVG nav row on narrow screens, so swap
-			   it for a dropdown menu (styled in the Mobile nav section below) */
+			/* the sliced banner crops the SVG nav row on narrow screens, so overlay
+			   the menu on the banner's lower strip instead (Mobile nav below) */
 			.banner .nav { display: none; }
 		}
 
@@ -103,26 +103,44 @@
 		.mobile-nav { display: none; }
 
 		@media (max-width: 767px) {
+			/* Overlay a single "Menu" trigger on the banner's lower strip — the band
+			   where the desktop nav links sit — instead of a bar below the header.
+			   The banner is a fixed 300px-tall slice at these widths, so the ground
+			   occupies a predictable bottom 48px and the trigger lands just above it,
+			   in the empty sky between the block rows and the ground. */
+			header { position: relative; }
+
 			.mobile-nav {
-				display: block;
-				position: relative;
-				background: var(--paper-soft);
-				border-bottom: 4px solid var(--line);
+				position: absolute;
+				left: 0;
+				right: 0;
+				bottom: 3.5rem;
+				display: flex;
+				justify-content: center;
 			}
 
+			/* Same pixel font as the banner's .nav-link row, with the same offset
+			   shadow text and gold hover fill. Sized at 15px to match how that row
+			   renders on desktop: the 960-unit viewBox scales up there, while the
+			   mobile banner slice is fixed at 1.5x. */
 			.mobile-nav summary {
-				display: block;
+				padding: 0.625rem 0.75rem;
 				font-family: var(--pixel-font);
-				font-size: 10px;
+				font-size: 15px;
 				letter-spacing: 1px;
-				color: var(--ink);
-				padding: 0.75rem 1.25rem;
+				line-height: 1;
+				color: #ffffff;
 				cursor: pointer;
 				list-style: none;
+				text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
 			}
+
+			.mobile-nav summary:hover,
+			.mobile-nav summary:focus { color: #fbd000; }
 
 			.mobile-nav summary::-webkit-details-marker { display: none; }
 
+			/* caret, flipping when the dropdown opens */
 			.mobile-nav summary::after {
 				content: '';
 				display: inline-block;
@@ -135,6 +153,7 @@
 
 			.mobile-nav details[open] summary::after { transform: rotate(180deg); }
 
+			/* dropdown panel drops from the trigger over the content below */
 			.mobile-nav ul {
 				list-style: none;
 				margin: 0;
