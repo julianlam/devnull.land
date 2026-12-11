@@ -67,6 +67,10 @@
 		/* mobile is portrait-dominant: a taller header is fine, and slice crops the sides */
 		@media (max-width: 767px) {
 			.banner { height: 300px; }
+
+			/* the sliced banner crops the SVG nav row on narrow screens, so swap
+			   it for a dropdown menu (styled in the Mobile nav section below) */
+			.banner .nav { display: none; }
 		}
 
 		.banner a { text-decoration: none; }
@@ -91,6 +95,73 @@
 
 		.banner a.nav:hover .nav-link,
 		.banner a.nav:focus .nav-link { fill: #fbd000; }
+
+		/* ---------- Mobile nav ---------- */
+
+		/* Hidden by default; the media query below re-shows it on narrow screens.
+		   The default must come first so the media-query rule wins on mobile. */
+		.mobile-nav { display: none; }
+
+		@media (max-width: 767px) {
+			.mobile-nav {
+				display: block;
+				position: relative;
+				background: var(--paper-soft);
+				border-bottom: 4px solid var(--line);
+			}
+
+			.mobile-nav summary {
+				display: block;
+				font-family: var(--pixel-font);
+				font-size: 10px;
+				letter-spacing: 1px;
+				color: var(--ink);
+				padding: 0.75rem 1.25rem;
+				cursor: pointer;
+				list-style: none;
+			}
+
+			.mobile-nav summary::-webkit-details-marker { display: none; }
+
+			.mobile-nav summary::after {
+				content: '';
+				display: inline-block;
+				margin-left: 0.5rem;
+				border-left: 5px solid transparent;
+				border-right: 5px solid transparent;
+				border-top: 6px solid currentColor;
+				vertical-align: middle;
+			}
+
+			.mobile-nav details[open] summary::after { transform: rotate(180deg); }
+
+			.mobile-nav ul {
+				list-style: none;
+				margin: 0;
+				padding: 0.5rem 0;
+				position: absolute;
+				top: 100%;
+				left: 0;
+				right: 0;
+				z-index: 10;
+				background: var(--paper);
+				border-bottom: 4px solid var(--line);
+			}
+
+			.mobile-nav a {
+				display: block;
+				padding: 0.625rem 1.25rem;
+				font-family: var(--pixel-font);
+				font-size: 10px;
+				letter-spacing: 1px;
+				color: var(--ink);
+				text-decoration: none;
+			}
+
+			.mobile-nav a:hover,
+			.mobile-nav a:focus,
+			.mobile-nav a.active { color: var(--accent); }
+		}
 
 		/* ---------- Layout ---------- */
 
@@ -524,6 +595,22 @@
 			</a>
 			{{{ end }}}
 		</svg>
+		<nav class="mobile-nav" aria-label="Site">
+			<details>
+				<summary>Menu</summary>
+				<ul>
+					{{{ each navItems }}}
+					<li>
+						{{{ if ./active }}}
+						<a href="{./href}" target="{./target}" rel="{./rel}" class="active">{./label}</a>
+						{{{ else }}}
+						<a href="{./href}" target="{./target}" rel="{./rel}">{./label}</a>
+						{{{ end }}}
+					</li>
+					{{{ end }}}
+				</ul>
+			</details>
+		</nav>
 	</header>
 </body>
 </html>
